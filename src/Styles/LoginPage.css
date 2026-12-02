@@ -1,0 +1,512 @@
+
+/* ===== GLOBAL RESET ===== */
+
+
+body {
+    background: #f5f5f0;
+      /* background:
+        radial-gradient(circle at 20% 30%, #f8fafc 0%, transparent 0%),
+        radial-gradient(circle at 90% 75%, #0f172a 0%, transparent 0%),
+        #0943ff;     */
+}
+
+/* ===== MAIN BACKGROUND ===== */
+
+.full-page {
+
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: transparent;
+   
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.auth-container {
+    width: 100%;
+    max-width: 700px;
+    min-height: 100px;
+    display: flex;
+    background-color: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(20, 45, 100, 0.12);
+    
+    
+}
+
+/* ===== SIDEBAR ===== */
+
+.login-sidebar {
+    width: 180px;
+    min-width: 180px;
+    background-color: #ffffff;
+    border-right: 1px solid #ffffff;
+   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+/* Sidebar Button */
+
+ /* .sidebar-tab {
+    width: 100%;
+    min-height: 95px;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: #9298a8;
+    cursor: pointer;
+    transition: 0.3s;
+}
+ 
+
+.sidebar-tab svg {
+    font-size: 34px;
+}
+
+.sidebar-tab span {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+Active Sidebar
+
+.sidebar-tab.active {
+    color: #087ff5;
+}
+
+.sidebar-tab:hover {
+    color: #087ff5;
+    background: #f4f8ff;
+} */
+ .sidebar-tab {
+    position: relative;
+    width: 75%;
+    min-height: 95px;
+    border: none;
+    background: transparent;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 15px;
+
+    color: #8795b8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sidebar-tab svg {
+    font-size: 32px;
+}
+
+.sidebar-tab span {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.sidebar-tab:hover {
+    color: #3B82F6;
+    background: #E6F0FF;
+}
+
+.sidebar-tab.active {
+    color: #0D2C8E;
+    background: #E6F0FF;
+}
+
+.sidebar-tab.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15%;
+    width: 5px;
+    height: 70%;
+    border-radius: 0 10px 10px 0;
+    background: #3B82F6;
+}
+
+
+/* ===== RIGHT CONTENT ===== */
+
+.auth-content {
+    flex: 1;
+    min-width: 0;
+    padding: 45px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+
+/* ===== LOGIN / REGISTER PAGE/forgot-password ===== */
+
+.login-page,
+.register-page,
+.forgot-password-page {
+    width: 100%;
+    max-width: 550px;
+    
+}
+
+.login-page h2,
+.register-page h2,
+.forgot-password-page h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #10265b;
+    margin-bottom: 35px;
+}
+.register-page h3, .forgot-password-page h3,.login-page h3 {
+    color: #10265b;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+/* ===== LOGIN TOP TEXT ===== */
+
+.top-text {
+    text-align: center;
+    color: #858ba9;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.top-text button,
+.bottom-text button {
+    border: none;
+    background: transparent;
+    color: #087ff5;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: inherit;
+    margin-left: 4px;
+}
+
+.top-text button:hover,
+.bottom-text button:hover {
+    text-decoration: underline;
+}
+
+/* ===== WELCOME TEXT ===== */
+
+.login-page h3 {
+    color: #10265b;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+/* ===== FORM ===== */
+
+.login-page form,
+.register-page form,
+.forgot-password-page form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ===== FORM GROUP ===== */
+
+.form-group {
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    color: #20365f;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* ===== INPUT ===== */
+
+.form-group input, .form-group select {
+    width: 100%;
+    height: 40px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background-color: #f0f0f5;
+    outline: none;
+    padding: 0 16px;
+    font-size: 15px;
+    color: #182c57;
+    
+    transition: 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #9298a7;
+}
+.form-group input:focus {
+    border-color: #087ff5;
+    background: #ffffff;
+    box-shadow: 0px 10px 10px rgba(7, 124, 241, 0.5);
+}
+.form-group select:focus{
+    border-color: #087ff5;
+    background: #ffffff;
+    box-shadow: 0px 10px 10px rgba(7, 124, 241, 0.5);
+}
+
+/* ===== PASSWORD BOX ===== */
+
+.password-box {
+    width: 100%;
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 50px;
+}
+
+.eye {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+    color: #66749d;
+    font-size: 19px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eye:hover {
+    color: #087ff5;
+}
+
+/* ===== ERROR MESSAGE ===== */
+
+.error {
+    display: block;
+    color: #e53935;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+
+.submit-btn {
+    width: 100%;
+    height: 53px;
+    border: none;
+    border-radius: 16px;
+
+    background: #101b36;
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #087ff5;
+    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* ===== BOTTOM TEXT ===== */
+
+.bottom-text {
+    text-align: center;
+    color: #858ba9;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    .auth-container {
+        max-width: 650px;
+        min-height: 600px;
+    }
+
+    .login-sidebar {
+        width: 135px;
+        min-width: 135px;
+    }
+
+    .auth-content {
+        padding: 35px 25px;
+    }
+
+    .login-page h2,
+    .register-page h2,
+    .forgot-password-page h2 {
+        font-size: 32px;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 550px) {
+
+    .full-page {
+        padding: 15px;
+        align-items: center;
+    }
+
+    .auth-container {
+        flex-direction: column;
+        min-height: auto;
+        border-radius: 22px;
+    }
+
+    .login-sidebar {
+        width: 100%;
+        min-width: 100%;
+        height: 85px;
+        min-height: 85px;
+
+        flex-direction: row;
+        justify-content: center;
+        gap: 25px;
+
+        border-right: none;
+        border-bottom: 1px solid #e5eaf2;
+        
+    }
+
+    .sidebar-tab {
+        width: 110px;
+        min-height: 75px;
+        flex-direction: row;
+        gap: 9px;
+    }
+
+    .sidebar-tab svg {
+        font-size: 23px;
+    }
+
+    .sidebar-tab span {
+        font-size: 15px;
+    }
+
+    .auth-content {
+        padding: 30px 20px;
+    }
+
+    .login-page h2,
+    .register-page h2,
+    .forgot-password-page h2 {
+        font-size: 30px;
+        margin-bottom: 25px;
+    }
+
+    .login-page h3,
+    .register-page h3,
+    .forgot-password-page h3 {
+        font-size: 20px;
+    }
+
+    .form-group input {
+        height: 54px;
+        font-size: 14px;
+    }
+
+    .submit-btn {
+        height: 55px;
+        font-size: 17px;
+    }
+}
+
+
+/* ===== PASSWORD REQUIREMENTS ===== */
+
+.password-rules {
+    margin-top: 10px;
+    padding: 12px 15px;
+    background: rgba(9, 23, 71, 0.04);
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.password-rules p {
+    margin: 5px 0;
+}
+
+.password-rules p:first-child {
+    font-weight: 600;
+    color: #10265b;
+    margin-bottom: 8px;
+}
+
+.password-rules .valid {
+    color: #16a34a;
+}
+
+.password-rules .invalid {
+    color: #ec0000;
+}
+
+/* ===== FORGOT PASSWORD PAGE ===== */
+
+.forgot-password-page {
+    width: 100%;
+    max-width: 550px;
+}
+
+.forgot-password-header h2 {
+    color: #10265b;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.forgot-password-header p {
+    color: #858ba9;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* ===== ROLE SELECT ===== */
+
+.role-select {
+    width: 100%;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid #e1e5f0;
+    border-radius: 12px;
+    background: #f0f0f5;
+    color: #182c57;
+    outline: none;
+}
+
+/* ===== PASSWORD BOX ===== */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 50px;
+}
