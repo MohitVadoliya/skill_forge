@@ -1,4 +1,5 @@
 import './App.css'
+import NavBar from './Components/NavBar'
 import LoginPage from './Pages/LoginPage'
 
 function App() {
@@ -7,8 +8,8 @@ function App() {
   return (
     <>
 
-   
-      <LoginPage />
+      <NavBar />
+      {/* <LoginPage /> */}
     </>
   )
 }

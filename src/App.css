@@ -1,0 +1,44 @@
+
+/* GLOBAL WEBSITE THEME */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--page-bg);
+    color: var(--page-text);
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease;
+}
+
+/* DARK MODE */
+
+:root {
+    --page-bg: #091747;
+    --page-text: #e6f0ff;
+    --card-bg: rgba(13, 44, 142, 0.20);
+}
+
+/* LIGHT MODE */
+
+:root[data-theme="light"] {
+    --page-bg: #eaf1ff;
+    --page-text: #091747;
+    --card-bg: rgba(255, 255, 255, 0.65);
+}
+
+/* Reusable glass card */
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid var(--nav-border);
+    border-radius: 20px;
+
+    color: var(--page-text);
+    transition: 0.3s ease;
+}
