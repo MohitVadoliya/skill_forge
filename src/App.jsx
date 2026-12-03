@@ -8,8 +8,8 @@ function App() {
   return (
     <>
 
-      <NavBar />
-      {/* <LoginPage /> */}
+      {/* <NavBar /> */}
+      <LoginPage />
     </>
   )
 }
