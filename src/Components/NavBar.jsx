@@ -1,48 +1,5 @@
-// import { CiDark, CiLight } from "react-icons/ci";
-// import { SiHyperskill } from "react-icons/si";
-
-// export default function NavBar() {
-//     return (
-//         <>
-
-
-//             <div className="navbar">
-//                 <div className="nav-actions">
-//                     <button type="button" className='theme-toggle' title='Change Theme'> </button>
-//                     <button type='button' className='profile-button' aria-label='Edit profile'>
-//                         <span className='profile-avatar'>u</span>
-//                         <span className='profile-name'>user</span>
-//                     </button>
-//                 </div>
-//                 <div className="nav-logo">
-//                     <SiHyperskill />
-//                 </div>
-//                 <div className="nav-logo">
-//                     <h2>SkillForge</h2>
-//                 </div>
-//                 <div className="dark-light-icon">
-//                     <button type="button" className='theme-toggle' title='Change Theme'>
-//                         <CiLight />
-//                         <CiDark />
-//                     </button>
-//                 </div>
-//                 <div className="logout">
-//                     <button type="button" className='logout-button' title='Logout'>Logout</button>
-//                 </div>
-//             </div>
-
-
-
-           
-
-//         </>
-//     )
-
-// }
-
-
 import { useEffect, useState } from "react";
-
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
     CiDark,
     CiLight
@@ -61,6 +18,7 @@ import {
 import "../Styles/NavBar.css";
 
 export default function NavBar({ onLogout, onEditProfile }) {
+    const navigate = useNavigate();
 
     const [theme, setTheme] = useState(
         () => localStorage.getItem("skillforge-theme") || "dark"
@@ -116,18 +74,23 @@ export default function NavBar({ onLogout, onEditProfile }) {
     };
 
     // Logout
-    const handleLogout = () => {
-        setProfileOpen(false);
+    // const handleLogout = () => {
+    //     setProfileOpen(false);
 
-        // Remove login session, not registered account
-        sessionStorage.removeItem("loggedInUser");
+    //     // Remove login session, not registered account
+    //     sessionStorage.removeItem("loggedInUser");
 
-        if (onLogout) {
-            onLogout();
-        } else {
-            window.location.href = "/login";
-        }
-    };
+    //     if (onLogout) {
+    //         onLogout();
+    //     } else {
+    //         window.location.href = "/login";
+    //     }
+    // };
+        const handleLogout = () => {
+        localStorage.removeItem('user');
+        localStorage.clear();
+        navigate('/login');
+    }
 
     return (
         <nav className="navbar">
