@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import {
     FaRegEye,
     FaRegEyeSlash,
@@ -12,6 +12,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../Styles/LoginPage.css";
 
 export default function LoginPage() {
+    const navigate = useNavigate();
 
     const [activeTab, setActiveTab] = useState("login");
 
@@ -219,6 +220,9 @@ export default function LoginPage() {
                 });
             }
         }
+        setTimeout(() => {
+            navigate("/")
+        },2000)
     };
 
     // FORGOT PASSWORD
@@ -280,7 +284,7 @@ export default function LoginPage() {
 
         setFormdata({
             name: "",
-            email: formdata.email,
+            email: "",
             password: "",
             confirmPassword: "",
             newPassword: "",
@@ -295,7 +299,7 @@ export default function LoginPage() {
     return (
         <div className="full-page">
 
-            <ToastContainer position="top-right" autoClose={2500} />
+            <ToastContainer position="top-right" autoClose={2500} theme="colored"/>
 
             <div className="auth-container">
 
@@ -411,7 +415,7 @@ export default function LoginPage() {
                                     </button>
                                 </p>
 
-                                <button type="submit" className="submit-btn">
+                                <button type="submit" className="submit-btn" >
                                     Login
                                 </button>
 
