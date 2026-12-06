@@ -83,7 +83,7 @@ function LoginPage() {
       { key: "number", text: "At least 1 number" },
       { key: "special", text: "At least 1 special character (recommended)" },
     ];
-  };
+  
   return (
     <div className="password-rules">
       <p>Password requirements:</p>
@@ -95,6 +95,7 @@ function LoginPage() {
       ))}
     </div>
   );
+}
 
   // LOGIN AND REGISTRATION
   const handleSubmit = (e) => {
@@ -181,17 +182,44 @@ function LoginPage() {
           user.password === formdata.password,
       );
 
-      if (savedUser) {
-        toast.success("Login successful!");
+    //   if (savedUser) {
+    //     toast.success("Login successful!");
 
-        // Navigate to dashboard here
-        // navigate("/");
-      } else {
-        setError({
-          login: "Invalid email or password",
-        });
-      }
-    }
+    //     // Navigate to dashboard here
+    //     navigate("/");
+    //   } else {
+    //     setError({
+    //       login: "Invalid email or password",
+    //     });
+    //   }
+    // }
+
+    //new chenge 
+
+    if (
+    savedUser &&
+    savedUser.email === formdata.email &&
+    savedUser.password === formdata.password
+) {
+
+    sessionStorage.setItem(
+        "loggedInUser",
+        JSON.stringify(savedUser)
+    );
+
+    toast.success("Login successful!");
+
+    navigate("/home", { replace: true });
+
+} else {
+
+    setError({
+        login: "Invalid email or password"
+    });
+  }
+
+}
+
   };
 
   // FORGOT PASSWORD
@@ -256,33 +284,6 @@ function LoginPage() {
   };
 
   return (
-    <div className="full-page">
-      <ToastContainer position="top-right" autoClose={2500} />
-
-      <div className="auth-container">
-        {/* LEFT SIDEBAR */}
-
-        <div className="login-sidebar">
-          <button
-            type="button"
-            className={`sidebar-tab ${activeTab === "login" ? "active" : ""}`}
-            onClick={() => handleTabChange("login")}
-          >
-            <FaRegUser />
-            <span>Login</span>
-          </button>
-
-          <button
-            type="button"
-            className={`sidebar-tab ${
-              activeTab === "register" ? "active" : ""
-            }`}
-            onClick={() => handleTabChange("register")}
-          >
-            <FaRegUser />
-            <span>Registration</span>
-          </button>
-        </div>
 
         <div className="full-page">
           <ToastContainer
@@ -648,320 +649,7 @@ function LoginPage() {
             </div>
           </div>
         </div>
-
-        {/* RIGHT CONTENT */}
-
-        <div className="auth-content">
-          {/* LOGIN PAGE */}
-
-          {activeTab === "login" && (
-            <div className="login-page">
-              <h2>Login</h2>
-              <h3>Welcome Back</h3>
-
-              <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <label>Email</label>
-
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    value={formdata.email}
-                    onChange={handleChange}
-                  />
-
-                  {error.email && <span className="error">{error.email}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label>Password</label>
-
-                  <div className="password-box">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      name="password"
-                      placeholder="Enter your password"
-                      value={formdata.password}
-                      onChange={handleChange}
-                    />
-
-                    <button
-                      type="button"
-                      className="eye"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
-                    </button>
-                  </div>
-
-                  {error.password && (
-                    <span className="error">{error.password}</span>
-                  )}
-                </div>
-
-                {error.login && <span className="error">{error.login}</span>}
-
-                <p className="bottom-text">
-                  Forgot your password?
-                  <button
-                    type="button"
-                    onClick={() => handleTabChange("forgot")}
-                  >
-                    Reset Password
-                  </button>
-                </p>
-
-                <button type="submit" className="submit-btn">
-                  Login
-                </button>
-
-                <p className="top-text">
-                  Don't have an account?
-                  <button
-                    type="button"
-                    onClick={() => handleTabChange("register")}
-                  >
-                    Registration
-                  </button>
-                </p>
-              </form>
-            </div>
-          )}
-
-          {/* REGISTRATION PAGE */}
-
-          {activeTab === "register" && (
-            <div className="register-page">
-              <h2>Registration</h2>
-              <h3>Create your account</h3>
-
-              <form onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <label>Role</label>
-
-                  <select
-                    name="role"
-                    value={formdata.role}
-                    onChange={handleChange}
-                    className="role-select"
-                  >
-                    <option value="">Select Role</option>
-                    <option value="Student">Student</option>
-                    <option value="Faculty">Faculty</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label>Name</label>
-
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Enter your name"
-                    value={formdata.name}
-                    onChange={handleChange}
-                  />
-
-                  {error.name && <span className="error">{error.name}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label>Email</label>
-
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email"
-                    value={formdata.email}
-                    onChange={handleChange}
-                  />
-
-                  {error.email && <span className="error">{error.email}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label>Password</label>
-
-                  <div className="password-box">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      name="password"
-                      placeholder="Enter your password"
-                      value={formdata.password}
-                      onChange={handleChange}
-                    />
-
-                    <button
-                      type="button"
-                      className="eye"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
-                    </button>
-                  </div>
-
-                  {formdata.password && (
-                    <PasswordRules password={formdata.password} />
-                  )}
-
-                  {error.password && (
-                    <span className="error">{error.password}</span>
-                  )}
-                </div>
-
-                <div className="form-group">
-                  <label>Confirm Password</label>
-
-                  <div className="password-box">
-                    <input
-                      type={showConfirmPassword ? "text" : "password"}
-                      name="confirmPassword"
-                      placeholder="Confirm your password"
-                      value={formdata.confirmPassword}
-                      onChange={handleChange}
-                    />
-
-                    <button
-                      type="button"
-                      className="eye"
-                      onClick={() =>
-                        setShowConfirmPassword(!showConfirmPassword)
-                      }
-                    >
-                      {showConfirmPassword ? <FaRegEyeSlash /> : <FaRegEye />}
-                    </button>
-                  </div>
-
-                  {error.confirmPassword && (
-                    <span className="error">{error.confirmPassword}</span>
-                  )}
-                </div>
-
-                <button type="submit" className="submit-btn">
-                  Registration
-                </button>
-
-                <p className="bottom-text">
-                  Already have an account?
-                  <button
-                    type="button"
-                    onClick={() => handleTabChange("login")}
-                  >
-                    Login
-                  </button>
-                </p>
-              </form>
-            </div>
-          )}
-
-          {/* FORGOT PASSWORD PAGE */}
-
-          {activeTab === "forgot" && (
-            <div className="forgot-password-page">
-              <div className="forgot-password-header">
-                <h2>Forgot Password</h2>
-
-                <p>Enter your registered email and create a new password.</p>
-              </div>
-
-              <form onSubmit={handleForgot}>
-                <div className="form-group">
-                  <label>Email</label>
-
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your registered email"
-                    value={formdata.email}
-                    onChange={handleChange}
-                  />
-
-                  {error.email && <span className="error">{error.email}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label>New Password</label>
-
-                  <div className="password-box">
-                    <input
-                      type={showNewPassword ? "text" : "password"}
-                      name="newPassword"
-                      placeholder="Enter your new password"
-                      value={formdata.newPassword}
-                      onChange={handleChange}
-                    />
-
-                    <button
-                      type="button"
-                      className="eye"
-                      onClick={() => setShowNewPassword(!showNewPassword)}
-                    >
-                      {showNewPassword ? <FaRegEyeSlash /> : <FaRegEye />}
-                    </button>
-                  </div>
-
-                  {formdata.newPassword && (
-                    <PasswordRules password={formdata.newPassword} />
-                  )}
-
-                  {error.newPassword && (
-                    <span className="error">{error.newPassword}</span>
-                  )}
-                </div>
-
-                <div className="form-group">
-                  <label>Confirm New Password</label>
-
-                  <div className="password-box">
-                    <input
-                      type={showConfirmNewPassword ? "text" : "password"}
-                      name="confirmNewPassword"
-                      placeholder="Confirm your new password"
-                      value={formdata.confirmNewPassword}
-                      onChange={handleChange}
-                    />
-
-                    <button
-                      type="button"
-                      className="eye"
-                      onClick={() =>
-                        setShowConfirmNewPassword(!showConfirmNewPassword)
-                      }
-                    >
-                      {showConfirmNewPassword ? (
-                        <FaRegEyeSlash />
-                      ) : (
-                        <FaRegEye />
-                      )}
-                    </button>
-                  </div>
-
-                  {error.confirmNewPassword && (
-                    <span className="error">{error.confirmNewPassword}</span>
-                  )}
-                </div>
-
-                <button type="submit" className="submit-btn">
-                  Reset Password
-                </button>
-
-                <p className="bottom-text">
-                  Remember your password?
-                  <button
-                    type="button"
-                    onClick={() => handleTabChange("login")}
-                  >
-                    Back to Login
-                  </button>
-                </p>
-              </form>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+    );
 }
 
 export default LoginPage;

@@ -1,0 +1,70 @@
+
+/* ==================================
+   DASHBOARD LAYOUT
+================================== */
+
+.dashboard-layout {
+    min-height: 100vh;
+    width: 100%;
+
+    background: var(--page-bg);
+    color: var(--page-text);
+
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* SIDEBAR + PAGE CONTENT */
+
+.dashboard-body {
+    display: flex;
+    align-items: flex-start;
+
+    min-height: calc(100vh - 76px);
+}
+
+/* MAIN CONTENT */
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    min-height: calc(100vh - 76px);
+
+    padding: 30px;
+
+    background: transparent;
+
+    animation: contentEnter 0.45s ease;
+}
+
+@keyframes contentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .dashboard-body {
+        min-height: calc(100vh - 76px);
+    }
+
+    .dashboard-content {
+        width: 100%;
+        padding: 22px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-content {
+        padding: 16px 12px;
+    }
+}

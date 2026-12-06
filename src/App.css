@@ -1,7 +1,7 @@
 
 /* GLOBAL WEBSITE THEME */
 
-body {
+/* body {
     margin: 0;
     min-height: 100vh;
 
@@ -11,26 +11,26 @@ body {
     transition:
         background 0.4s ease,
         color 0.4s ease;
-}
+} */
 
 /* DARK MODE */
-
+/* 
 :root {
     --page-bg: #091747;
     --page-text: #e6f0ff;
     --card-bg: rgba(13, 44, 142, 0.20);
-}
+} */
 
 /* LIGHT MODE */
 
-:root[data-theme="light"] {
+/* :root[data-theme="light"] {
     --page-bg: #eaf1ff;
     --page-text: #091747;
     --card-bg: rgba(255, 255, 255, 0.65);
-}
+} */
 
 /* Reusable glass card */
-
+/* 
 .glass-card {
     background: var(--card-bg);
     backdrop-filter: blur(20px);
@@ -41,4 +41,89 @@ body {
 
     color: var(--page-text);
     transition: 0.3s ease;
+} */
+
+
+/* ==================================
+   SKILLFORGE GLOBAL THEME
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
 }
+
+:root {
+    --page-bg: #091747;
+    --page-text: #e6f0ff;
+    --page-card: rgba(23, 70, 162, 0.16);
+    --page-border: rgba(125, 178, 255, 0.20);
+}
+
+:root[data-theme="light"] {
+    --page-bg: #eaf1ff;
+    --page-text: #091747;
+    --page-card: rgba(255, 255, 255, 0.65);
+    --page-border: rgba(23, 70, 162, 0.18);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--page-bg);
+    color: var(--page-text);
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* REUSABLE GLASS CARD */
+
+.glass-card {
+    background: var(--page-card);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid var(--page-border);
+    border-radius: 20px;
+
+    color: var(--page-text);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* PAGE SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1746a2;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
